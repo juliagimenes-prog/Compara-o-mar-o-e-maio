@@ -1,0 +1,1013 @@
+
+<h2 class="sr-only">Painel SDR: comparativo Março vs Maio e estratégia para atingir meta de qualificados próxima a Março</h2>
+
+<style>
+:root{
+
+  /* =========================
+     PALETA PREMIUM
+  ==========================*/
+
+  --bg: #09111D;
+  --bg-2: #0D1726;
+
+  --card: rgba(16, 27, 46, 0.78);
+  --card-hover: rgba(22, 36, 60, 0.92);
+
+  --border: rgba(255,255,255,0.06);
+
+  --text: #F5F7FB;
+  --text-soft: #B4C0D4;
+  --text-muted: #6E7C93;
+
+  --yellow: #F7B733;
+  --yellow-soft: rgba(247,183,51,.12);
+
+  --blue: #5EA8FF;
+  --blue-soft: rgba(94,168,255,.12);
+
+  --green: #4FD17B;
+  --green-soft: rgba(79,209,123,.12);
+
+  --red: #FF7272;
+  --red-soft: rgba(255,114,114,.12);
+
+  --radius: 20px;
+  --radius-sm: 14px;
+
+  --shadow:
+    0 12px 40px rgba(0,0,0,.32);
+
+  --blur: blur(12px);
+}
+
+
+/* =========================
+   BODY
+==========================*/
+
+body{
+  background:
+    radial-gradient(circle at top left, rgba(94,168,255,.10), transparent 28%),
+    radial-gradient(circle at top right, rgba(247,183,51,.06), transparent 18%),
+    linear-gradient(180deg, #0B1625 0%, #08101C 100%);
+  
+  color: var(--text);
+  font-family: Inter, sans-serif;
+}
+
+
+/* =========================
+   CONTAINER
+==========================*/
+
+.container{
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+
+/* =========================
+   DASH
+==========================*/
+
+.dash{
+  padding: 2.5rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+
+/* =========================
+   HERO
+==========================*/
+
+.header{
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.main-title{
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: white;
+  margin-bottom: .8rem;
+}
+
+.main-sub{
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--text-soft);
+  max-width: 820px;
+}
+
+
+/* =========================
+   TITLES
+==========================*/
+
+.section-tag{
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--yellow);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: .55rem;
+}
+
+.section-title{
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: white;
+  margin-bottom: .45rem;
+}
+
+.section-sub{
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-soft);
+  max-width: 760px;
+}
+
+
+/* =========================
+   KPI
+==========================*/
+
+.kpi-grid{
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.kpi{
+  background: var(--card);
+  border: 1px solid var(--border);
+
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+
+  border-radius: var(--radius);
+
+  padding: 1.4rem;
+  min-height: 125px;
+
+  box-shadow: var(--shadow);
+
+  transition: .28s ease;
+}
+
+.kpi:hover{
+  transform: translateY(-3px);
+  background: var(--card-hover);
+}
+
+.kpi-label{
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.kpi-val{
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--yellow);
+  line-height: 1;
+}
+
+.kpi-sub{
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+
+/* =========================
+   DIVIDER
+==========================*/
+
+.divider{
+  border: none;
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+
+
+/* =========================
+   COMPARAÇÃO
+==========================*/
+
+.vs-wrap{
+  display: grid;
+  grid-template-columns: 1fr 50px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.vs-mid{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: var(--yellow);
+
+  opacity: .85;
+}
+
+
+/* =========================
+   HEADERS
+==========================*/
+
+.side-head{
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 999px;
+  text-align: center;
+  margin-bottom: 14px;
+  backdrop-filter: blur(10px);
+}
+
+.hd-blue{
+  background: rgba(94,168,255,.10);
+  border: 1px solid rgba(94,168,255,.16);
+  color: #9BC8FF;
+}
+
+.hd-red{
+  background: rgba(255,114,114,.10);
+  border: 1px solid rgba(255,114,114,.15);
+  color: #FF9B9B;
+}
+
+.hd-green{
+  background: rgba(79,209,123,.10);
+  border: 1px solid rgba(79,209,123,.15);
+  color: #8AE5A8;
+}
+
+
+/* =========================
+   STAT CARD
+==========================*/
+
+.stat-card{
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+
+  border-radius: var(--radius);
+
+  padding: 1rem 1.2rem;
+
+  box-shadow: var(--shadow);
+}
+
+.stat-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+
+.stat-row:last-child{
+  border-bottom: none;
+}
+
+.stat-name{
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.stat-val{
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* =========================
+   PILLS
+==========================*/
+
+.pill{
+  font-size: 11px;
+  font-weight: 700;
+
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.p-down{
+  background: var(--red-soft);
+  color: #FF9B9B;
+}
+
+.p-up{
+  background: var(--green-soft);
+  color: #8AE5A8;
+}
+
+
+/* =========================
+   INSIGHTS
+==========================*/
+
+.insight{
+  background: rgba(255,255,255,.02);
+
+  border-left: 3px solid var(--yellow);
+
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+
+  padding: 1rem 1.2rem;
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  color: var(--text-soft);
+
+  backdrop-filter: blur(10px);
+}
+
+.insight strong{
+  color: white;
+  font-weight: 600;
+}
+
+.i-red{ border-left-color: var(--red); }
+.i-blue{ border-left-color: var(--blue); }
+.i-green{ border-left-color: var(--green); }
+.i-amber{ border-left-color: var(--yellow); }
+
+
+/* =========================
+   CHART
+==========================*/
+
+.chart-box{
+  position: relative;
+
+  width: 100%;
+  height: 240px;
+
+  margin: 1.4rem 0;
+
+  background: rgba(255,255,255,.015);
+
+  border: 1px solid rgba(255,255,255,.04);
+
+  border-radius: var(--radius);
+
+  padding: 1rem;
+
+  backdrop-filter: blur(10px);
+}
+
+
+/* =========================
+   LEGEND
+==========================*/
+
+.legend{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  margin-bottom: 12px;
+
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.legend span{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-sq{
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+
+/* =========================
+   STRATEGY
+==========================*/
+
+.strat-grid{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.strat-card{
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  padding: 1.2rem;
+
+  backdrop-filter: var(--blur);
+
+  box-shadow: var(--shadow);
+
+  transition: .28s ease;
+}
+
+.strat-card:hover{
+  transform: translateY(-4px);
+  background: var(--card-hover);
+}
+
+.strat-icon{
+  font-size: 24px;
+  color: var(--yellow);
+  margin-bottom: 8px;
+}
+
+.strat-title{
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.strat-desc{
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.strat-badge{
+  display: inline-block;
+
+  margin-top: 14px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.badge-red{
+  background: var(--red-soft);
+  color: #FF9B9B;
+}
+
+.badge-amber{
+  background: var(--yellow-soft);
+  color: var(--yellow);
+}
+
+.badge-green{
+  background: var(--green-soft);
+  color: #8AE5A8;
+}
+
+
+/* =========================
+   TARGET BAR
+==========================*/
+
+.target-bar-wrap{
+  margin: 1.4rem 0;
+}
+
+.tbar-label{
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.tbar-track{
+  position: relative;
+
+  height: 12px;
+
+  background: rgba(255,255,255,.05);
+
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.tbar-fill{
+  height: 100%;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(90deg, #F7B733, #FFD978);
+}
+
+.tbar-marker{
+  position: absolute;
+
+  top: -3px;
+
+  width: 2px;
+  height: 18px;
+
+  background: white;
+
+  border-radius: 2px;
+}
+
+
+/* =========================
+   SCENARIOS
+==========================*/
+
+.scenario-grid{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+}
+
+.sc-card{
+  border-radius: var(--radius);
+
+  padding: 1.2rem;
+
+  border: 1px solid rgba(255,255,255,.05);
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: var(--shadow);
+}
+
+.sc-label{
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: .08em;
+
+  margin-bottom: 10px;
+}
+
+.sc-val{
+  font-size: 30px;
+  font-weight: 700;
+
+  margin-bottom: 4px;
+}
+
+.sc-desc{
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sc-base{
+  background: rgba(247,183,51,.07);
+}
+
+.sc-base .sc-label,
+.sc-base .sc-desc{
+  color: #F0CC7C;
+}
+
+.sc-base .sc-val{
+  color: var(--yellow);
+}
+
+.sc-mid{
+  background: rgba(79,209,123,.07);
+}
+
+.sc-mid .sc-label,
+.sc-mid .sc-desc{
+  color: #A5EDBD;
+}
+
+.sc-mid .sc-val{
+  color: #8AE5A8;
+}
+
+.sc-best{
+  background: rgba(94,168,255,.07);
+}
+
+.sc-best .sc-label,
+.sc-best .sc-desc{
+  color: #B8D8FF;
+}
+
+.sc-best .sc-val{
+  color: #9BC8FF;
+}
+
+
+/* =========================
+   WEEKS
+==========================*/
+
+.week-grid{
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+}
+
+.week-card{
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius);
+
+  padding: 1rem;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: var(--shadow);
+
+  transition: .28s ease;
+}
+
+.week-card:hover{
+  transform: translateY(-3px);
+}
+
+.week-num{
+  font-size: 11px;
+  font-weight: 700;
+
+  color: var(--yellow);
+
+  margin-bottom: 8px;
+
+  letter-spacing: .08em;
+}
+
+.week-agend{
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+}
+
+.week-qualif{
+  margin-top: 4px;
+
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.week-focus{
+  margin-top: 10px;
+  padding-top: 10px;
+
+  border-top: 1px solid rgba(255,255,255,.05);
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  color: var(--text-muted);
+}
+
+
+/* =========================
+   RESPONSIVO
+==========================*/
+
+@media(max-width: 1100px){
+
+  .kpi-grid,
+  .strat-grid,
+  .scenario-grid,
+  .week-grid{
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .vs-wrap{
+    grid-template-columns: 1fr;
+  }
+
+  .vs-mid{
+    margin: 0 auto;
+  }
+}
+
+@media(max-width: 700px){
+
+  .kpi-grid,
+  .strat-grid,
+  .scenario-grid,
+  .week-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .main-title{
+    font-size: 32px;
+  }
+
+  .section-title{
+    font-size: 24px;
+  }
+
+  .kpi-val{
+    font-size: 28px;
+  }
+}
+</style>
+
+<div class="dash">
+
+  <div>
+    <div class="section-tag">Visão geral</div>
+    <div class="section-title">Resumo executivo — SDRs</div>
+    <div class="section-sub">Dados reais de Março vs projeção e ritmo atual de Maio</div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Gap qualif. mês completo</div>
+        <div class="kpi-val" style="color:#A32D2D">−113</div>
+        <div class="kpi-sub">Maio proj. vs Março real</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gap qualif. 9 dias</div>
+        <div class="kpi-val" style="color:#854F0B">−5</div>
+        <div class="kpi-sub">Período equivalente</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Melhora conversão</div>
+        <div class="kpi-val" style="color:#27500A">+4,2pp</div>
+        <div class="kpi-sub">44,3% vs 40,1%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Queda agend/dia (9d)</div>
+        <div class="kpi-val" style="color:#A32D2D">−4,3</div>
+        <div class="kpi-sub">28,1 vs 32,4/dia</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div>
+    <div class="section-tag">Comparação 1</div>
+    <div class="section-title">Março completo (real) vs Maio projetado</div>
+    <div class="section-sub">Projeção Maio: 35 agend/dia × 22 dias úteis &nbsp;|&nbsp; 12,44 qualif/dia × 22 dias úteis</div>
+    <div class="vs-wrap">
+      <div>
+        <div class="side-head hd-blue">Março — real completo</div>
+        <div class="stat-card">
+          <div class="stat-row"><span class="stat-name">Agendamentos</span><span class="stat-val">919</span></div>
+          <div class="stat-row"><span class="stat-name">Qualificados</span><span class="stat-val">387</span></div>
+          <div class="stat-row"><span class="stat-name">Conversão</span><span class="stat-val">42,1%</span></div>
+          <div class="stat-row"><span class="stat-name">Agend/dia</span><span class="stat-val">41,8</span></div>
+          <div class="stat-row"><span class="stat-name">Qualif/dia</span><span class="stat-val">17,6</span></div>
+        </div>
+      </div>
+      <div class="vs-mid">vs</div>
+      <div>
+        <div class="side-head hd-red">Maio — projetado</div>
+        <div class="stat-card">
+          <div class="stat-row"><span class="stat-name">Agendamentos</span><span class="stat-val">770 <span class="pill p-down">−16,2%</span></span></div>
+          <div class="stat-row"><span class="stat-name">Qualificados</span><span class="stat-val">274 <span class="pill p-down">−29,2%</span></span></div>
+          <div class="stat-row"><span class="stat-name">Conversão</span><span class="stat-val">35,6% <span class="pill p-down">−6,5pp</span></span></div>
+          <div class="stat-row"><span class="stat-name">Agend/dia</span><span class="stat-val">35,0 <span class="pill p-down">−16,2%</span></span></div>
+          <div class="stat-row"><span class="stat-name">Qualif/dia</span><span class="stat-val">12,4 <span class="pill p-down">−29,4%</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="legend-sq" style="background:#378ADD"></span>Março real</span>
+      <span><span class="legend-sq" style="background:#E24B4A"></span>Maio projetado</span>
+    </div>
+    <div class="chart-box">
+      <canvas id="c1" role="img" aria-label="Barras comparando Março real vs Maio projetado: agendamentos 919 vs 770, qualificados 387 vs 274">Março: 919 agend, 387 qualif. Maio proj.: 770 agend, 274 qualif.</canvas>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="insight i-red"><strong>Gap crítico de pipeline:</strong> mantendo o ritmo atual, Maio entrega <strong>113 qualificados a menos</strong> que Março — queda de 29,2%. O volume de agendamentos é o principal gargalo.</div>
+      <div class="insight i-amber"><strong>Conversão real é melhor:</strong> se a taxa real de 44,3% se mantiver, os qualificados sobem para ~341 — ainda 46 abaixo de Março, mas reduz o gap pela metade.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div>
+    <div class="section-tag">Comparação 2 — período idêntico</div>
+    <div class="section-title">Primeiros 9 dias úteis: Março vs Maio</div>
+    <div class="section-sub">Base justa para comparação — 9 dias úteis em ambos os meses.</div>
+    <div class="vs-wrap">
+      <div>
+        <div class="side-head hd-blue">Março — 9 dias</div>
+        <div class="stat-card">
+          <div class="stat-row"><span class="stat-name">Agendamentos</span><span class="stat-val">292</span></div>
+          <div class="stat-row"><span class="stat-name">Qualificados</span><span class="stat-val">117</span></div>
+          <div class="stat-row"><span class="stat-name">Conversão</span><span class="stat-val">40,1%</span></div>
+          <div class="stat-row"><span class="stat-name">Agend/dia</span><span class="stat-val">32,4</span></div>
+          <div class="stat-row"><span class="stat-name">Qualif/dia</span><span class="stat-val">13,0</span></div>
+        </div>
+      </div>
+      <div class="vs-mid">vs</div>
+      <div>
+        <div class="side-head hd-green">Maio — 9 dias</div>
+        <div class="stat-card">
+          <div class="stat-row"><span class="stat-name">Agendamentos</span><span class="stat-val">253 <span class="pill p-down">−13,4%</span></span></div>
+          <div class="stat-row"><span class="stat-name">Qualificados</span><span class="stat-val">112 <span class="pill p-down">−4,3%</span></span></div>
+          <div class="stat-row"><span class="stat-name">Conversão</span><span class="stat-val">44,3% <span class="pill p-up">+4,2pp</span></span></div>
+          <div class="stat-row"><span class="stat-name">Agend/dia</span><span class="stat-val">28,1 <span class="pill p-down">−13,4%</span></span></div>
+          <div class="stat-row"><span class="stat-name">Qualif/dia</span><span class="stat-val">12,4 <span class="pill p-down">−4,3%</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="legend-sq" style="background:#378ADD"></span>Março 9 dias</span>
+      <span><span class="legend-sq" style="background:#639922"></span>Maio 9 dias</span>
+    </div>
+    <div class="chart-box">
+      <canvas id="c2" role="img" aria-label="Barras comparando primeiros 9 dias: Março 292 agend 117 qualif vs Maio 253 agend 112 qualif">Março 9d: 292 agend, 117 qualif. Maio 9d: 253 agend, 112 qualif.</canvas>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="insight i-green"><strong>Qualificados quase empatados:</strong> com o período correto, o gap cai para apenas <strong>5 unidades (−4,3%)</strong>. A melhora de conversão +4,2pp está compensando a queda de volume.</div>
+      <div class="insight i-red"><strong>Volume preocupa:</strong> Maio gera 28,1 agend/dia vs 32,4 de Março no mesmo período — <strong>4,3 ligações a menos por dia</strong>. Acumulado no mês, o impacto é expressivo.</div>
+      <div class="insight i-blue"><strong>Contexto importante:</strong> Março também começou devagar (32,4 agend/dia nos 9 primeiros dias vs 41,8 no mês todo). O time cresceu ao longo do mês — Maio ainda pode fazer o mesmo.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div>
+    <div class="section-tag">Estratégia de recuperação</div>
+    <div class="section-title">Como chegar perto de Março em Maio</div>
+    <div class="section-sub">Meta: ~370 qualificados no mês (−4,4% vs Março). Precisamos subir de 28,1 para ~33 agend/dia mantendo a conversão de 44,3%.</div>
+
+    <div class="target-bar-wrap">
+      <div class="tbar-label"><span>Ritmo atual Maio</span><span>Meta ~370 qualif.</span><span>Março (387)</span></div>
+      <div style="height:10px;background:var(--color-background-secondary);border-radius:6px;overflow:visible;position:relative;">
+        <div style="height:10px;width:70.8%;background:#639922;border-radius:6px 0 0 6px;"></div>
+        <div style="position:absolute;top:-3px;left:95.5%;height:16px;width:2px;background:#E24B4A;border-radius:1px;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-tertiary);margin-top:4px;">
+        <span>274 proj.</span><span style="margin-left:auto">370 meta</span><span>&nbsp;&nbsp;387</span>
+      </div>
+    </div>
+
+    <div class="strat-grid" style="margin-top:1rem;">
+      <div class="strat-card">
+        <i class="ti ti-phone-call strat-icon" aria-hidden="true" style="color:#A32D2D"></i>
+        <div class="strat-title">Volume de discagem</div>
+        <div class="strat-desc">Subir de 28,1 para 33 agend/dia — equivale a ~+5 contatos por SDR por dia. Revisão de blocos de cadência e redução de burocracia entre ligações.</div>
+        <span class="strat-badge badge-red">Alavanca principal</span>
+      </div>
+      <div class="strat-card">
+        <i class="ti ti-clock-hour-4 strat-icon" aria-hidden="true" style="color:#854F0B"></i>
+        <div class="strat-title">Horários de pico</div>
+        <div class="strat-desc">Concentrar chamadas entre 9h–11h e 14h–16h. Dados de conversão sugerem que esses blocos geram mais atendimento e qualificação.</div>
+        <span class="strat-badge badge-amber">Melhoria rápida</span>
+      </div>
+      <div class="strat-card">
+        <i class="ti ti-chart-line strat-icon" aria-hidden="true" style="color:#27500A"></i>
+        <div class="strat-title">Manter conversão 44,3%</div>
+        <div class="strat-desc">A taxa atual de Maio é melhor que Março. Não sacrificar qualidade por volume — a meta é crescer os dois juntos, não trocar um pelo outro.</div>
+        <span class="strat-badge badge-green">Proteger</span>
+      </div>
+      <div class="strat-card">
+        <i class="ti ti-users strat-icon" aria-hidden="true" style="color:#854F0B"></i>
+        <div class="strat-title">Ramp-up semanal</div>
+        <div class="strat-desc">Março também começou devagar e acelerou. Definir metas crescentes por semana: semana 1 → 30/dia, semana 2 → 32/dia, semanas 3–4 → 35/dia.</div>
+        <span class="strat-badge badge-amber">Progressivo</span>
+      </div>
+      <div class="strat-card">
+        <i class="ti ti-list-check strat-icon" aria-hidden="true" style="color:#185FA5"></i>
+        <div class="strat-title">Lista e ICP</div>
+        <div class="strat-desc">Revisar qualidade das listas de prospecção. Listas ruins geram discagem sem retorno — uma lista melhor aumenta agendamentos sem aumentar esforço.</div>
+        <span class="strat-badge" style="background:#E6F1FB;color:#185FA5">Alavancagem</span>
+      </div>
+      <div class="strat-card">
+        <i class="ti ti-award strat-icon" aria-hidden="true" style="color:#A32D2D"></i>
+        <div class="strat-title">Sprint final de mês</div>
+        <div class="strat-desc">Últimas duas semanas com meta reforçada. Março provavelmente teve aceleração no final — replicar esse padrão com tracking diário e reconhecimento público.</div>
+        <span class="strat-badge badge-red">Alto impacto</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div>
+    <div class="section-tag">Simulação de cenários</div>
+    <div class="section-title">Projeções para o mês completo de Maio</div>
+    <div class="section-sub">Restam 13 dias úteis. Com 9 dias já feitos (253 agend, 112 qualif), quanto conseguimos fechar o mês?</div>
+    <div class="scenario-grid">
+      <div class="sc-card sc-base">
+        <div class="sc-label">Cenário atual</div>
+        <div class="sc-val">274 qualif.</div>
+        <div class="sc-desc">28,1 agend/dia<br>44,3% conversão<br>−29,2% vs Março</div>
+      </div>
+      <div class="sc-card sc-mid">
+        <div class="sc-label">Cenário meta</div>
+        <div class="sc-val">~339 qualif.</div>
+        <div class="sc-desc">33 agend/dia<br>44,3% conversão<br>−12,4% vs Março</div>
+      </div>
+      <div class="sc-card sc-best">
+        <div class="sc-label">Cenário otimista</div>
+        <div class="sc-val">~370 qualif.</div>
+        <div class="sc-desc">36 agend/dia<br>44,3% conversão<br>−4,4% vs Março</div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;display:flex;flex-direction:column;gap:8px;">
+      <div class="insight i-green"><strong>O caminho é viável:</strong> Março terminou com 41,8 agend/dia, mas nos primeiros 9 dias tinha 32,4. A aceleração de Março foi real — Maio precisa replicar esse padrão de crescimento progressivo nas próximas duas semanas.</div>
+      <div class="insight i-amber"><strong>Atenção ao timing:</strong> restam 13 dias úteis. Cada dia abaixo de 33 agend/dia afasta o cenário meta. Acompanhamento diário é essencial — não semanal.</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="section-tag">Plano semana a semana</div>
+    <div class="section-title">Metas diárias por semana (dias restantes)</div>
+    <div class="week-grid">
+      <div class="week-card">
+        <div class="week-num">Semana atual (hoje)</div>
+        <div class="week-agend">30 agend/dia</div>
+        <div class="week-qualif">~13,3 qualif/dia</div>
+        <div class="week-focus">Retomar ritmo — ganho rápido de 2 agend/dia vs hoje</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Semana 3</div>
+        <div class="week-agend">33 agend/dia</div>
+        <div class="week-qualif">~14,6 qualif/dia</div>
+        <div class="week-focus">Patamar de equilíbrio — quase paridade com Março nos 9d</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Semana 4</div>
+        <div class="week-agend">36 agend/dia</div>
+        <div class="week-qualif">~15,9 qualif/dia</div>
+        <div class="week-focus">Sprint final — replicar aceleração de Março no fim do mês</div>
+      </div>
+      <div class="week-card">
+        <div class="week-num">Fechamento</div>
+        <div class="week-agend">~363 agend</div>
+        <div class="week-qualif">~161 qualif restantes</div>
+        <div class="week-focus">Total mês: ~614 agend + 253 já feitos = ~370 qualif total</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const tc = isDark ? '#B4B2A9' : '#5F5E5A';
+const gc = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+const baseOpts = (max) => ({
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { ticks: { color: tc, font: { size: 12 } }, grid: { color: gc } },
+    y: { beginAtZero: true, max, ticks: { color: tc, font: { size: 12 } }, grid: { color: gc } }
+  }
+});
+new Chart(document.getElementById('c1'), {
+  type: 'bar',
+  data: {
+    labels: ['Agendamentos','Qualificados'],
+    datasets: [
+      { label: 'Março real', data: [919, 387], backgroundColor: '#378ADD', borderRadius: 5 },
+      { label: 'Maio projetado', data: [770, 274], backgroundColor: '#E24B4A', borderRadius: 5 }
+    ]
+  },
+  options: baseOpts(1050)
+});
+new Chart(document.getElementById('c2'), {
+  type: 'bar',
+  data: {
+    labels: ['Agendamentos','Qualificados'],
+    datasets: [
+      { label: 'Março 9 dias', data: [292, 117], backgroundColor: '#378ADD', borderRadius: 5 },
+      { label: 'Maio 9 dias', data: [253, 112], backgroundColor: '#639922', borderRadius: 5 }
+    ]
+  },
+  options: baseOpts(350)
+});
+</script>
